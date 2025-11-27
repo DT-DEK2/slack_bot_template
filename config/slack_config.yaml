@@ -1,0 +1,74 @@
+# Slack Configuration Template
+# File: config/slack_config.yaml
+default:
+  bot_name: "Data Monitor Bot"
+  bot_icon: ":robot_face:"
+  timezone: "Asia/Ho_Chi_Minh"
+  
+  file_upload:
+    max_size_mb: 100
+    allowed_formats: [".csv", ".xlsx", ".json", ".txt"]
+
+# How to get channel_id: Right-click channel in Slack -> View channel details -> Copy channel ID
+channels:
+  default:
+    channel: "dat_sample"
+    channel_id: "C09T4RXS0N6"  # Replace with your actual channel ID
+    description: "Main channel for production data alerts"
+    enabled: true
+    
+  # Development/testing channel  
+  dev:
+    channel: "dat_sample"
+    channel_id: "C09T4RXS0N6"  # Replace with your actual channel ID
+    description: "Development testing channel"
+    enabled: true
+    
+  poc:
+    channel: "dat_sample"
+    channel_id: "C09T4RXS0N6"
+    description: "Development testing channel"
+    enabled: true
+
+# Message templates
+message_templates:
+  anomaly_detected: |
+    {emoji} *{title}*
+    📅 Report Date: {timestamp}
+    
+    {summary}
+    
+    📊 Total Rows: {row_count:,} | Columns: {col_count}
+    
+  all_clear: |
+    ✅ *All Clear - {title}*
+    📅 Report Date: {timestamp}
+    
+    No anomalies detected in today's data collection.
+    
+    📊 Total Rows: {row_count:,} | Columns: {col_count}
+    
+  error_notification: |
+    ❌ *Error in Data Pipeline*
+    📅 Timestamp: {timestamp}
+    
+    Error: {error_message}
+    
+    Location: {error_location}
+    Please check logs for details.
+
+advanced:
+  retry:
+    max_attempts: 3
+    backoff_factor: 2
+    
+  rate_limit:
+    max_requests_per_minute: 20
+    
+  compression:
+    enabled: false
+    format: "gzip"
+    
+  threading:
+    enabled: true
+    group_by_date: true
